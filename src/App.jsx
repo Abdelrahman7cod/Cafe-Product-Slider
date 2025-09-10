@@ -134,7 +134,7 @@ function App() {
 
   {showCold ? (
     <div className="section">
-      <h2> Cold Drinks</h2>
+      <h2>Cold Drinks</h2>
       <Swiper
         modules={[Navigation, Pagination]}
         slidesPerView={2}
