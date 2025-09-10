@@ -1,15 +1,16 @@
-import { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import { useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
-import "./App.css";
+import './App.css';
 
 function App() {
   const [showHot, setShowHot] = useState(false);
   const [showCold, setShowCold] = useState(false);
+  const [activeType, setActiveType] = useState(null);
 
   const hotDrinks = [
     {
@@ -25,7 +26,7 @@ function App() {
       desc: "Foamy cappuccino",
     },
 
-    {
+      {
       name: "Latte",
       img: "https://media.istockphoto.com/id/479883774/photo/coffee-cup-and-saucer-on-the-hemp-sack-background.jpg?s=612x612&w=0&k=20&c=FVhojbff0ADgfflaUdc3heFTHrprDwjKsOZLZkSSdrE=",
       price: "70",
@@ -38,7 +39,7 @@ function App() {
       desc: "Foamy cappuccino",
     },
 
-    {
+      {
       name: "Latte",
       img: "https://media.istockphoto.com/id/479883774/photo/coffee-cup-and-saucer-on-the-hemp-sack-background.jpg?s=612x612&w=0&k=20&c=FVhojbff0ADgfflaUdc3heFTHrprDwjKsOZLZkSSdrE=",
       price: "70",
@@ -94,73 +95,74 @@ function App() {
   ];
 
   return (
-    <div className="app-container">
-      <h1 className="cafe-title">Drink Menu </h1>
+   <div className="app-container">
+  <h1 className="cafe-title">Drink Menu </h1>
 
-      <div className="type-buttons">
-        <button onClick={() => setShowHot(!showHot)}>Hot Drinks</button>
-        <button onClick={() => setShowCold(!showCold)}>Cold Drinks</button>
-      </div>
+  <div className="type-buttons">
+    <button onClick={() => setShowHot(!showHot)}>Hot Drinks</button>
+    <button onClick={() => setShowCold(!showCold)}>Cold Drinks</button>
+  </div>
 
-      {showHot && (
-        <div className="section">
-          <h2> Hot Drinks</h2>
-          <Swiper
-            modules={[Navigation, Pagination]}
-            slidesPerView={2}
-            spaceBetween={20}
-            navigation
-            pagination={{ clickable: true }}
-            className="drinkSwiper"
-          >
-            {hotDrinks.map((drink, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="drink-card">
-                  <img src={drink.img} alt={drink.name} />
-                  <h3>{drink.name}</h3>
-                  <p>{drink.desc}</p>
-                  <p>{drink.price} EGP</p>
-                  <div className="btn-group">
-                    <button>Details</button>
-                    <button>Buy</button>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      )}
-
-      {showCold && (
-        <div className="section">
-          <h2> Cold Drinks</h2>
-          <Swiper
-            modules={[Navigation, Pagination]}
-            slidesPerView={2}
-            spaceBetween={20}
-            navigation
-            pagination={{ clickable: true }}
-            className="drinkSwiper"
-          >
-            {coldDrinks.map((drink, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="drink-card">
-                  <img src={drink.img} alt={drink.name} />
-                  <h3>{drink.name}</h3>
-                  <p>{drink.desc}</p>
-                  <p>{drink.price} EGP</p>
-                  <div className="btn-group">
-                    <button>Details</button>
-                    <button>Buy</button>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      )}
+  {showHot ? (
+    <div className="section">
+      <h2> Hot Drinks</h2>
+      <Swiper
+        modules={[Navigation, Pagination]}
+        slidesPerView={2}
+        spaceBetween={20}
+        navigation
+        pagination={{ clickable: true }}
+        className="drinkSwiper"
+      >
+        {hotDrinks.map((drink, idx) => (
+          <SwiperSlide key={idx}>
+            <div className="drink-card">
+              <img src={drink.img} alt={drink.name} />
+              <h3>{drink.name}</h3>
+              <p>{drink.desc}</p>
+              <p>{drink.price} EGP</p>
+              <div className="btn-group">
+                <button>Details</button>
+                <button>Buy</button>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
-  );
+  ) : null}
+
+  {showCold ? (
+    <div className="section">
+      <h2> Cold Drinks</h2>
+      <Swiper
+        modules={[Navigation, Pagination]}
+        slidesPerView={2}
+        spaceBetween={20}
+        navigation
+        pagination={{ clickable: true }}
+        className="drinkSwiper"
+      >
+        {coldDrinks.map((drink, idx) => (
+          <SwiperSlide key={idx}>
+            <div className="drink-card">
+              <img src={drink.img} alt={drink.name} />
+              <h3>{drink.name}</h3>
+              <p>{drink.desc}</p>
+              <p>{drink.price} EGP</p>
+              <div className="btn-group">
+                <button>Details</button>
+                <button>Buy</button>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  ) : null}
+</div>
+
+);
 }
 
 export default App;
